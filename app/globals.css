@@ -1,0 +1,215 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────
+   Design tokens — Mahmood Mamman Lagos
+   Deep navy · warm paper · restrained gold · charcoal
+   Contrast checked: body text ≥ 7:1, muted ≥ 4.5:1, gold-700 ≥ 4.5:1 on paper.
+   ───────────────────────────────────────────────────────────── */
+@theme {
+  --color-ink: #0f1d2e;
+  --color-ink-900: #0a1522;
+  --color-ink-800: #15273c;
+  --color-ink-700: #22374f;
+  --color-ink-300: #8da0b5;
+  --color-paper: #f6f2ea;
+  --color-paper-50: #fbf9f4;
+  --color-stone: #ece5d7;
+  --color-stone-300: #d8cebb;
+  --color-charcoal: #1f1d1a;
+  --color-muted: #5a554c;
+  --color-gold: #a6814a;
+  --color-gold-300: #d2b787;
+  --color-gold-700: #7f612c;
+  --color-signal: #9b2c1f;
+
+  --font-serif: var(--font-newsreader), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
+
+  --text-display: clamp(3.25rem, 2.1rem + 5.2vw, 6.75rem);
+  --text-display--line-height: 0.95;
+  --text-headline: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
+  --text-headline--line-height: 1.05;
+  --text-title: clamp(1.5rem, 1.25rem + 1vw, 2.125rem);
+  --text-title--line-height: 1.15;
+  --text-lede: clamp(1.1875rem, 1.05rem + 0.6vw, 1.5rem);
+  --text-lede--line-height: 1.5;
+
+  --ease-editorial: cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 5.5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-gold-300);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer components {
+  .container-site {
+    width: 100%;
+    max-width: 82rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .container-site {
+      padding-inline: 2rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .container-site {
+      padding-inline: 3rem;
+    }
+  }
+
+  /* Small caps label with a short gold rule */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-gold-700);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 1.75rem;
+    height: 1px;
+    background: currentColor;
+  }
+  .on-dark .eyebrow {
+    color: var(--color-gold-300);
+  }
+
+  /* Editorial underline link */
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 100% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    padding-bottom: 2px;
+    transition: background-size 0.35s var(--ease-editorial);
+  }
+  .link-underline:hover {
+    background-size: 0% 1px;
+    background-position: 100% 100%;
+  }
+
+  /* Long-form reading */
+  .prose-editorial {
+    font-size: 1.125rem;
+    line-height: 1.75;
+    color: var(--color-charcoal);
+  }
+  .prose-editorial > * + * {
+    margin-top: 1.25em;
+  }
+  .prose-editorial h2 {
+    font-size: var(--text-title);
+    line-height: 1.2;
+    margin-top: 2em;
+    color: var(--color-ink);
+  }
+  .prose-editorial h3 {
+    font-size: 1.375rem;
+    margin-top: 1.75em;
+    color: var(--color-ink);
+  }
+  .prose-editorial a {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--color-gold);
+    text-underline-offset: 3px;
+  }
+  .prose-editorial blockquote {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    line-height: 1.4;
+    color: var(--color-ink);
+    border-left: 2px solid var(--color-gold);
+    padding-left: 1.25rem;
+    margin-block: 2em;
+  }
+  .prose-editorial ul,
+  .prose-editorial ol {
+    padding-left: 1.25rem;
+  }
+  .prose-editorial ul {
+    list-style: square;
+  }
+  .prose-editorial ol {
+    list-style: decimal;
+  }
+  .prose-editorial li + li {
+    margin-top: 0.4em;
+  }
+  .prose-editorial li::marker {
+    color: var(--color-gold);
+  }
+
+  /* Fine paper grain + rule pattern used in image placeholders */
+  .pattern-rules {
+    background-image: repeating-linear-gradient(
+      135deg,
+      transparent 0 14px,
+      color-mix(in oklab, currentColor 10%, transparent) 14px 15px
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
