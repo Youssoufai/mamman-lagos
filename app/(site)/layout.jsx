@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/next'
 import SiteHeader from '@/components/layout/SiteHeader'
 import SiteFooter from '@/components/layout/SiteFooter'
 
@@ -9,6 +10,7 @@ export default function SiteLayout({ children }) {
         {children}
       </main>
       <SiteFooter />
+      <Analytics />
     </div>
   )
 }
